@@ -5,21 +5,21 @@ classDiagram
     IDisposable <|-- OltDisposable
     IDisposable <|-- IOltInjectableScoped
     IOltInjectableScoped <|-- IOltCoreService
-    IOltCoreService <|-- OltCoreService
+    IOltCoreService <|-- OltCoreService    
     OltDisposable <|-- OltCoreService: Base Dispoable class
-    OltCoreService <|-- OltContextService
+    OltCoreService <|-- OltContextService    
     OltContextService <|-- OltEntityService
     OltEntityService <|-- OltEntityIdService
-    OltEntityIdService
+    OltEntityIdService <|-- YourEntityRepoService
     class OltDisposable {
         Disposed
         Dispose(disposing)
-        +Dispose()
+        +Dispose()        
     }
     class OltCoreService {
         ServiceManager
     }
-    class OltContextService{
+    class OltContextService{      
       Context
       SaveChangesAsync()
       InitializeQueryable()
@@ -27,7 +27,7 @@ classDiagram
       GetAllAsync(IOltSearcher)
       GetAsync(IOltSearcher)
       MarkDeletedAsync(Entity)
-      CountAsync(IQueryable)
+      CountAsync(IQueryable)      
     }
     class OltEntityService{
       Repository
@@ -43,6 +43,11 @@ classDiagram
       +AddAsync(dataModel)
       +UpdateAsync(id, dataModel)
       +SoftDeleteAsync(id)
-    }
+    }            
+    class YourEntityRepoService{
+    }            
+
 
 ```
+
+_Created with https://mermaid.live/_
