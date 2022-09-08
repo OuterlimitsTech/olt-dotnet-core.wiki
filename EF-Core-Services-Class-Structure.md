@@ -1,5 +1,7 @@
 Plus Sign (+) -> Indicates a public method or property
 
+For each async method, there is a non-async method
+
 ```mermaid
 classDiagram
     IDisposable <|-- OltDisposable
