@@ -1,4 +1,4 @@
-+ -> Indicate a public method or property
+Plus Sign (+) -> Indicate a public method or property
 
 ```mermaid
 classDiagram
