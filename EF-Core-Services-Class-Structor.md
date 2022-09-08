@@ -1,0 +1,47 @@
+
+```mermaid
+classDiagram
+    IDisposable <|-- OltDisposable
+    IDisposable <|-- IOltInjectableScoped
+    IOltInjectableScoped <|-- IOltCoreService
+    IOltCoreService <|-- OltCoreService
+    OltDisposable <|-- OltCoreService: Base Dispoable class
+    OltCoreService <|-- OltContextService
+    OltContextService <|-- OltEntityService
+    OltEntityService <|-- OltEntityIdService
+    OltEntityIdService
+    class OltDisposable {
+        Disposed
+        Dispose(disposing)
+        +Dispose()
+    }
+    class OltCoreService {
+        ServiceManager
+    }
+    class OltContextService{
+      Context
+      SaveChangesAsync()
+      InitializeQueryable()
+      GetQueryable(IOltSearcher)
+      GetAllAsync(IOltSearcher)
+      GetAsync(IOltSearcher)
+      MarkDeletedAsync(Entity)
+      CountAsync(IQueryable)
+    }
+    class OltEntityService{
+      Repository
+      +GetAsync(IOltSearcher)
+      +GetAllAsync(IOltSearcher)
+      +GetPagedAsync(pagingParams)
+      +AddAsync(IOltSearcher, dataModel)
+      +UpdateAsync(IOltSearcher, dataModel)
+      +SoftDeleteAsync(IOltSeacher)
+    }
+    class OltEntityIdService{
+      +GetAsync(id)
+      +AddAsync(dataModel)
+      +UpdateAsync(id, dataModel)
+      +SoftDeleteAsync(id)
+    }
+
+```
