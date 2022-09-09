@@ -12,7 +12,7 @@ classDiagram
     OltCoreService <|-- OltContextService    
     OltContextService <|-- OltEntityService
     OltEntityService <|-- OltEntityIdService
-    OltEntityIdService <|-- YourEntityRepoService
+    OltEntityIdService <|-- YourEntityIdRepoService
     class OltDisposable {
         Disposed
         Dispose(disposing)
@@ -46,7 +46,7 @@ classDiagram
       +UpdateAsync(id, dataModel)
       +SoftDeleteAsync(id)
     }            
-    class YourEntityRepoService{
+    class YourEntityIdRepoService{
     }            
 
 
