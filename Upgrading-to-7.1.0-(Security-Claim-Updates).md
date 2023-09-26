@@ -3,4 +3,7 @@
 * Change AuthenticationType to TokenType
 * Change NameIdentifier to PerferredUsername
 * For RequirePermissionAttribute, change the Name to NameId (aka UserId)
-* Change "http://schemas.microsoft.com/accesscontrolservice/2010/07/claims/identityprovider" to OltClaimTypes.IdentityProvider
+* Change 
+```
+"http://schemas.microsoft.com/accesscontrolservice/2010/07/claims/identityprovider" to OltClaimTypes.IdentityProvider
+```
